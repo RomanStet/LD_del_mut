@@ -1,6 +1,19 @@
-Pipeline for the analysis of the linkage disequilibrium between deleterious mutations in 182 *Capsella grandiflora* individuals of a Greek population (data from Josephs *et al.*, 2015), in 33 *Capsella orientalis individuals* (data from Agren *et al.*, 2014; Huang *et al.*, 2018; Kryvokhyzha *et al.*, 2019) and in 190 *Drosophila melanogaster* individuals from a Zambian population (same data used in Sandler et *al.*, 2021; available at [FlyBase](https://flybase.org/)). The list of accessions can be found in `Accession_SRA_Number/ID_ind` for *Capsella grandiflora* and *C. orientalis individuals* and in `Accession_SRA_Number/names.txt` for *D. melanogaster*.
+Scripts to run the coalescent simulations with neutral mutations and compute linkage disequilibrium between them.  
 
-To run the pipeline correctly, shell scripts should be executed in the order indicated by their number. 
+## `Coalescent_Simulations/`
+
+* `1_make_param.sbatch`: 
+* `2_launch_msprime.sh`:
+* `3_.sh`:
+* `4_.sh`:
+* `5_.sh`:
+* `6_.sh`:
+
+To run the analysis correctly, scripts should be executed in the order indicated by the number in their file name. 
+
+Scripts for the analysis of the linkage disequilibrium between deleterious mutations in 182 *Capsella grandiflora* individuals of a Greek population (data from Josephs *et al.*, 2015), in 33 *Capsella orientalis individuals* (data from Agren *et al.*, 2014; Huang *et al.*, 2018; Kryvokhyzha *et al.*, 2019) and in 190 *Drosophila melanogaster* individuals from a Zambian population (same data used in Sandler et *al.*, 2021; available at [FlyBase](https://flybase.org/)). The list of accessions can be found in `Accession_SRA_Number/ID_ind` for *Capsella grandiflora* and *C. orientalis individuals* and in `Accession_SRA_Number/names.txt` for *D. melanogaster*.
+
+To run the analysis correctly, shell scripts should be executed in the order indicated by the number in their file name. 
 
 To run the scripts in `3_Mapping/` the file `picard.jar` (available [here](https://github.com/broadinstitute/picard/releases/tag/3.0.0)) needs to be added in `Picard/`.
 
