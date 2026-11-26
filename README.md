@@ -1,15 +1,20 @@
+
+
+# Coalescent simulations
+
 Scripts to run the coalescent simulations with neutral mutations and compute linkage disequilibrium between them.  
 
 ## `Coalescent_Simulations/`
 
-* `1_make_param.sbatch`: 
-* `2_launch_msprime.sh`:
-* `3_.sh`:
-* `4_.sh`:
-* `5_.sh`:
-* `6_.sh`:
+* `1_make_param.sbatch`: generates a text file with all parameter values for the coalescent simulations with msprime. The different paramter values are in columns and each line is a simulation replicate.
+* `2_launch_msprime.sh`: lauches the file `run_msprime.py` which calls the msprime function `sim_ancestry` that generates a tree for each simulation replicate and places mutations along that tree with the msprime function `sim_mutations` and is outputed as a `.trees` file.
+* `3_trees_to_vcf.py`: converts `.trees` files into `.vcf` files.
+* `4_vcf_to_tab.sh`: converts `.vcf` files into tables with format `.tsv` that can be accessed with an R script.
+* `5_launch_genotypes_to_LD_same_freq.sh`, `5_launch_genotypes_to_LD_MAF.sh`, `5_launch_genotypes_to_LD_same_freq_mis_0p1.sh`, `5_launch_genotypes_to_LD_same_freq_sqrt.sh` and `5_launch_genotypes_to_LD_diff_freq_frA_0.sh`: launch R scripts `genotypes_to_LD_same_freq.R`, `genotypes_to_LD_MAF.R`, `genotypes_to_LD_same_freq_mis_0p1.R`, `genotypes_to_LD_same_freq_sqrt.R` and `genotypes_to_LD_diff_freq_frA_0.R` which compute LD and other two-locus moments between derived mutations belonging to different frequency classes and outputs them in a text file where each column is a different variable and each line is a different frequency class.
 
 To run the analysis correctly, scripts should be executed in the order indicated by the number in their file name. 
+
+# Genomic analysis
 
 Scripts for the analysis of the linkage disequilibrium between deleterious mutations in 182 *Capsella grandiflora* individuals of a Greek population (data from Josephs *et al.*, 2015), in 33 *Capsella orientalis individuals* (data from Agren *et al.*, 2014; Huang *et al.*, 2018; Kryvokhyzha *et al.*, 2019) and in 190 *Drosophila melanogaster* individuals from a Zambian population (same data used in Sandler et *al.*, 2021; available at [FlyBase](https://flybase.org/)). The list of accessions can be found in `Accession_SRA_Number/ID_ind` for *Capsella grandiflora* and *C. orientalis individuals* and in `Accession_SRA_Number/names.txt` for *D. melanogaster*.
 
