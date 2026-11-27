@@ -6,17 +6,17 @@ Scripts to run the coalescent simulations with neutral mutations and compute lin
 
 ## `Coalescent_Simulations/`
 
-* `1_make_param.sbatch`: generates a text file with all parameter values for the coalescent simulations with msprime. The different paramter values are in columns and each line is a simulation replicate.
-* `2_launch_msprime.sh`: lauches the file `run_msprime.py` which calls the msprime function `sim_ancestry` that generates a tree for each simulation replicate and places mutations along that tree with the msprime function `sim_mutations` and is outputed as a `.trees` file.
+* `1_make_param.sbatch`: generates a text file with all parameter values for the coalescent simulations with msprime. The different parameter values are in columns and each line is a simulation replicate.
+* `2_launch_msprime.sh`: launches the file `run_msprime.py` which calls the msprime function `sim_ancestry` that generates a tree for each simulation replicate and places mutations along that tree with the msprime function `sim_mutations` and is outputted as a `.trees` file.
 * `3_trees_to_vcf.py`: converts `.trees` files into `.vcf` files.
 * `4_vcf_to_tab.sh`: converts `.vcf` files into tables with format `.tsv` that can be accessed with an R script.
-* `5_launch_genotypes_to_LD_same_freq.sh`, `5_launch_genotypes_to_LD_MAF.sh`, `5_launch_genotypes_to_LD_same_freq_mis_0p1.sh`, `5_launch_genotypes_to_LD_same_freq_sqrt.sh` and `5_launch_genotypes_to_LD_diff_freq_frA_0.sh`: launch R scripts `genotypes_to_LD_same_freq.R`, `genotypes_to_LD_MAF.R`, `genotypes_to_LD_same_freq_mis_0p1.R`, `genotypes_to_LD_same_freq_sqrt.R` and `genotypes_to_LD_diff_freq_frA_0.R` which compute LD and other two-locus moments between derived mutations belonging to different frequency classes and outputs them in a text file where each column is a different variable and each line is a different frequency class.
+* `5_launch_genotypes_to_LD_same_freq.sh`, `5_launch_genotypes_to_LD_MAF.sh`, `5_launch_genotypes_to_LD_same_freq_sqrt.sh` and `5_launch_genotypes_to_LD_diff_freq_frA_0.sh`: launch R scripts `genotypes_to_LD_same_freq.R`, `genotypes_to_LD_MAF.R`, `genotypes_to_LD_same_freq_sqrt.R` and `genotypes_to_LD_diff_freq_frA_0.R` which compute LD and other two-locus moments between mutations belonging to different frequency classes and outputs them in a text file where each column is a different variable and each line is a different frequency class. `genotypes_to_LD_same_freq.R` computes LD between mutations with the same frequency class; `genotypes_to_LD_MAF.R` computes LD between mutations with the same MAF class; `genotypes_to_LD_same_freq_sqrt.R` computes LD standardised by $sqrt(p_aq_ap_bq_b)$ instead of $p_aq_ap_bq_b$; `genotypes_to_LD_diff_freq_frA_0.R` computes LD between mutations belonging to different frequency classes (i.e. between pairs of mutations for which at least one mutation belongs to a target frequency class).  
 
 To run the analysis correctly, scripts should be executed in the order indicated by the number in their file name. 
 
 # Genomic analysis
 
-Scripts for the analysis of the linkage disequilibrium between deleterious mutations in 182 *Capsella grandiflora* individuals of a Greek population (data from Josephs *et al.*, 2015), in 33 *Capsella orientalis individuals* (data from Agren *et al.*, 2014; Huang *et al.*, 2018; Kryvokhyzha *et al.*, 2019) and in 190 *Drosophila melanogaster* individuals from a Zambian population (same data used in Sandler et *al.*, 2021; available at [FlyBase](https://flybase.org/)). The list of accessions can be found in `Accession_SRA_Number/ID_ind` for *Capsella grandiflora* and *C. orientalis individuals* and in `Accession_SRA_Number/names.txt` for *D. melanogaster*.
+Scripts for the analysis of the linkage disequilibrium between deleterious mutations in 182 *Capsella grandiflora* individuals of a Greek population (data from Josephs *et al.*, 2015) and in 190 *Drosophila melanogaster* individuals from a Zambian population (same data used in Sandler et *al.*, 2021; available at [FlyBase](https://flybase.org/)). Genotypes of *Capsella grandiflora* individuals were jointly called with those of 33 *Capsella orientalis* individuals (data from Agren *et al.*, 2014; Huang *et al.*, 2018; Kryvokhyzha *et al.*, 2019) although linkage disequilibrium between deleterious mutations was not analysed in *Capsella orientalis*. The list of accessions can be found in `Accession_SRA_Number/ID_ind` for *Capsella grandiflora* and *C. orientalis* individuals and in `Accession_SRA_Number/names.txt` for *D. melanogaster*.
 
 To run the analysis correctly, shell scripts should be executed in the order indicated by the number in their file name. 
 
@@ -28,7 +28,7 @@ To run the scripts in `5_Building_Sift_DB/` the annotation of the reference geno
 
 To run the scripts in `7_LD_Analysis/Drosophila_melanogaster/with_outgroup/` the .fasta sequence of each chromosome *chrom* of *Drosophila melanogaster* `dmel-chrom-chromosome-r5.57.fasta` (used in Sandler *et al.*, 2021) and the fasta sequence of all chromosomes of *Drosophila yakuba* `dyak-all-chromosome-r1.3.fasta` need to be added to `Reference_genome/`. All sequences can be downloaded from [FlyBase](https://flybase.org/).
 
-To run the scripts in `7_LD_Analysis/Capsella_grandiflora/` and `7_LD_Analysis/Capsella_orientalis/` the sequence of *Neslia paniculata* needs to be added to `Neslia_sequence/` and the SNP calls for 190 Zambian accessions of *D. melanogaster* (used in Sandler *et al.*, 2021 and can be downloaded at https://zenodo.org/records/4895505) `VCF ZI_allchrom_clean_bi_samples.ann.vcf` needs to be added to `vcf_Dmel/`.
+To run the scripts in `7_LD_Analysis/Capsella_grandiflora/` the sequence of *Neslia paniculata* needs to be added to `Neslia_sequence/` and the SNP calls for 190 Zambian accessions of *D. melanogaster* (used in Sandler *et al.*, 2021 and can be downloaded at https://zenodo.org/records/4895505) `VCF ZI_allchrom_clean_bi_samples.ann.vcf` needs to be added to `vcf_Dmel/`.
 
 ## `1_Reads/`
 
@@ -106,16 +106,6 @@ In D.5.57 3 very large genes caused SIFT to crash and were excluded from the ana
 
 * `5_pca.r`: plots 2 first axes of PCA with and without the first outlier genotypes. 
 
-### `Capsella_orientalis/`
-
-* `1_plink.sh`: flags non-independent variants.
-
-* `2_plink.sh`: filters out non-independent variants and exports PCA stats.
-
-* `3_plink.sh`: exports PCA stats when removing outlier genotypes (in `outliers.txt`).
-
-* `4_pca.r`: plots 2 first axes of PCA with and without the outlier genotypes. 
-
 ## `7_LD_Analysis/`
 
 ### `Capsella_grandiflora/`
@@ -155,10 +145,6 @@ Same analysis as in `Capsella_grandiflora/`, but keeping all *del* and *m_del* v
 #### `frequency_filters/`
 
 Same analysis as in `Capsella_grandiflora/`, but applying different filters based on allele frequency before measuring LD between neutral derived variants: `12_LD_analysis_neutr_freq.r` computes LD within different frequency bins, `12_LD_analysis_neutr_maf.r` within different minor allele frequency (MAF) bins and `12_LD_analysis_neutr_nb.r` within the same count of derived allele.
-
-### `Capsella_orientalis/`
-
-Same analysis as in `Capsella_grandiflora/` exept that SNP calls from `C. orientalis` are used and that in `11_LD_analysis_no_het.r`, `12_LD_analysis_1_no_het.r` and `13_LD_analysis_mut_no_het.r` heterozygous variants are filtered out.
 
 ### `Drosophila_melanogaster/`
 
